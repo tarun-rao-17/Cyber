@@ -1,0 +1,137 @@
+/* Global design tokens */
+:root{
+	--bg-1: #0f172a; /* deep navy */
+	--bg-2: #0b2340; /* darker blue */
+	--card: rgba(255,255,255,0.06);
+	--glass: rgba(255,255,255,0.04);
+	--muted: rgba(255,255,255,0.7);
+	--accent: #6ee7b7; /* mint */
+	--accent-2: #60a5fa; /* sky */
+	--danger: #fb7185;
+	--radius: 12px;
+	--shadow: 0 8px 24px rgba(2,6,23,0.6);
+}
+
+/* Reset + base */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+	margin:0;
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background: radial-gradient(1200px 600px at 10% 10%, rgba(96,165,250,0.06), transparent), linear-gradient(180deg,var(--bg-1), var(--bg-2));
+	color:#e6eef8;
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+	line-height:1.45;
+	padding:40px 20px;
+}
+
+
+/* Centering helper */
+.auth-container, .dashboard{
+	max-width:760px;
+	margin:24px auto;
+	background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+	border-radius:var(--radius);
+	padding:28px;
+	box-shadow:var(--shadow);
+	border:1px solid rgba(255,255,255,0.04);
+}
+
+.auth-container h2, .dashboard h2{margin:0 0 12px 0;font-size:1.6rem;letter-spacing:0.2px}
+.auth-container p, .dashboard p{color:var(--muted);margin-top:12px}
+
+form{
+	display:flex;
+	flex-direction:column;
+	gap:12px;
+	margin-top:12px;
+}
+
+input[type="text"], input[type="password"], input[type="file"]{
+	-webkit-appearance:none;
+	appearance:none;
+	background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+	border:1px solid rgba(255,255,255,0.06);
+	padding:12px 14px;
+	border-radius:10px;
+	color:inherit;
+	outline:none;
+	transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+
+input[type="text"]::placeholder, input[type="password"]::placeholder{color:rgba(230,238,248,0.45)}
+
+input[type="text"]:focus, input[type="password"]:focus{
+	box-shadow:0 6px 20px rgba(14,165,233,0.08);
+	transform:translateY(-1px);
+	border-color: rgba(96,165,250,0.9);
+}
+
+/* File input is ugly by default - make it look like a subtle button */
+input[type="file"]{
+	padding:10px 14px;
+}
+
+button{
+	cursor:pointer;
+	border:0;
+	padding:10px 14px;
+	border-radius:10px;
+	font-weight:600;
+	background: linear-gradient(90deg,var(--accent), var(--accent-2));
+	color:#06233a;
+	box-shadow: 0 8px 18px rgba(96,165,250,0.12);
+	transition:transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+
+button:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(96,165,250,0.16)}
+
+/* secondary buttons inside paragraphs */
+.auth-container p button, .dashboard button.secondary{
+	background:transparent;
+	color:var(--accent-2);
+	font-weight:600;
+	padding:6px 8px;
+	border-radius:8px;
+	box-shadow:none;
+}
+
+/* Message styling */
+.auth-container p + p, .dashboard p + p{margin-top:6px}
+.auth-container p.message, .dashboard p.message{color:var(--accent);font-weight:600}
+
+/* Files list */
+.dashboard h3{margin-top:20px;margin-bottom:10px;font-size:1.1rem;color:#dbeafe}
+.dashboard ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.dashboard li{
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:12px;
+	padding:12px 14px;
+	background:var(--glass);
+	border-radius:10px;
+	border:1px solid rgba(255,255,255,0.03);
+}
+
+.file-meta{flex:1;overflow:hidden}
+.file-meta strong{display:block;color:#fff}
+.file-meta span{display:block;color:var(--muted);font-size:0.9rem;margin-top:4px}
+
+.dashboard li button{margin-left:8px;padding:8px 10px;background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+.dashboard li button:hover{color:#fff;border-color:rgba(255,255,255,0.08);transform:translateY(-2px)}
+
+/* Logout button alignment */
+.dashboard > button{margin-top:16px}
+
+/* Responsive tweaks */
+@media (max-width:520px){
+	.auth-container, .dashboard{padding:18px;margin:12px}
+	button{width:100%}
+	.dashboard li{flex-direction:column;align-items:flex-start}
+	.dashboard li button{width:100%;margin:6px 0 0 0}
+}
+
+/* small utility */
+.muted{color:var(--muted)}
